@@ -1,0 +1,7 @@
+panel,group,statistic,published_figure,recomputed_file,difference,agrees_within_calibration,n_file_values,n_reproduced_cells
+Fig 1D,CPD,mean,48.91,48.94,-0.03,True,150,99
+Fig 1D,CPD,mean+SD,65.67,65.63,+0.05,True,150,99
+Fig 1D,CPD,mean-SD,32.22,32.25,-0.03,True,150,99
+Fig 1D,HMDS,mean,56.60,56.75,-0.15,True,150,91
+Fig 1D,HMDS,mean+SD,80.12,80.14,-0.03,True,150,91
+Fig 1D,HMDS,mean-SD,33.31,33.36,-0.05,True,150,91
