@@ -5,7 +5,7 @@
 - S1 Dataset, Table A ("Values used to build Fig 1D") lists 50 per-parasite surface areas (µm²) for each drying method (CPD, HMDS) in each of three experiments. In the 2nd- and 3rd-experiment columns, 190 of the 200 cells equal NumPy's legacy generator seeded with 42, drawn 100 times, at the printed three decimals.
 - The recipe is `CPD = 20.45907 + 60.567 u` and `HMDS = 14.13374 + 90.198 u`. Draws 0–49 give the 2nd experiment and draws 50–99 the 3rd. CPD and HMDS of the same experiment use the same draws, so every HMDS value is a fixed linear function of the CPD value in its row.
 - The paper presents these values as ImageJ measurements of "at least 50 randomly selected parasites per sample". It does not say that any value was simulated.
-- The reported results "56.7 ± 23.4 µm²" (HMDS) and "48.9 ± 16.7 µm²" (CPD) and the bars of Fig 1D are the pooled 150 values per group, which include the reproduced columns. The pooled mean equals the 1st experiment's mean to within 0.001 µm² for both methods.
+- The reported results "56.7 ± 23.4 µm²" (HMDS) and "48.9 ± 16.7 µm²" (CPD) and the bars of Fig 1D match the pooled 150 values per group (56.75 ± 23.39 and 48.94 ± 16.69), which include the reproduced columns. The pooled mean equals the 1st experiment's mean to within 0.001 µm² for both methods.
 - The 1st-experiment columns are not reproduced by any generator in the screen's index.
 
 ## Paper
@@ -153,7 +153,7 @@ Table A as printed (decimal commas kept) and the generated value at the printed 
 
 ## Figure 1 compared with the S1 Dataset
 
-Fig 1D is a raster image: two bars (mean) with SD error bars, and one dot per parasite. The y axis is calibrated from the figure's own ticks at 0 and 100 (accuracy about ±0.2 µm²). The bar tops and error-bar caps are read off the image by `make_overlays.py` and compared with the statistics recomputed from all 150 Table A values of each group (`figure_comparison.csv`).
+Fig 1D is a raster image: two bars (mean) with SD error bars, and one dot per parasite. The y axis is calibrated from the figure's own ticks at 0 and 100 (accuracy about ±0.2 µm²). The bar tops and error-bar caps are read off the image by `make_overlays.py` and compared with the statistics recomputed from all 150 Table A values of each group (`figure_comparison.csv`). The bar tops below are read at the upper edge of each bar's black outline; read at the centre of the outline they are 48.69 (CPD) and 56.46 (HMDS), about two pixels (0.25 and 0.29 µm²) below the recomputed means.
 
 | group | statistic | read from Fig 1D | recomputed from S1 Dataset (n = 150) | difference | reproduced cells among the 150 |
 |---|---|---|---|---|---|
@@ -164,8 +164,8 @@ Fig 1D is a raster image: two bars (mean) with SD error bars, and one dot per pa
 | HMDS | mean + SD | 80.12 | 80.14 | −0.03 | 91 |
 | HMDS | mean − SD | 33.31 | 33.36 | −0.05 | 91 |
 
-- **CPD:** the bar and both caps agree with the pooled 150 values (48.94 ± 16.69) within 0.05 µm².
-- **HMDS:** the bar and both caps agree with the pooled 150 values (56.75 ± 23.39) within 0.15 µm². The figure's bottom row of HMDS dots sits at about 20 µm², the level of the nine cells printed as 20.123–20.128.
+- **CPD:** both caps agree with the pooled 150 values (48.94 ± 16.69) within 0.05 µm², and the bar within 0.3 µm² (about two pixels).
+- **HMDS:** both caps agree with the pooled 150 values (56.75 ± 23.39) within 0.05 µm², and the bar within 0.3 µm² (about two pixels). The figure's bottom row of HMDS dots sits at about 20 µm², the level of the nine cells printed as 20.123–20.128.
 - The six statistics are those of the pooled 150 values, not of the 1st experiment alone (CPD 48.94 ± 13.83, HMDS 56.75 ± 15.56; `checks.py`, observation 1). The individual dots were not matched one by one, because their horizontal spread is layout.
 
 ## Figure overlays
